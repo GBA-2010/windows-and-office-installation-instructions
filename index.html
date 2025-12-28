@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обновление до Windows 11 Pro и назад также обновление до Windows 11 Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f4f6;
+            scroll-behavior: smooth;
+        }
+        .win-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        .win-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .key-box {
+            font-family: 'Consolas', monospace;
+            letter-spacing: 1px;
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        .nav-item.active {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border-right: 3px solid #2563eb;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-white border-r border-gray-200 hidden md:flex flex-col z-10">
+        <div class="p-6 border-b border-gray-100">
+            <h1 class="text-xl font-bold text-gray-800"><i class="fab fa-windows text-blue-600 mr-2"></i>Гид по Windows 11</h1>
+            <p class="text-xs text-gray-500 mt-1">Версия инструкции 7.0 (Icon Edition)</p>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <a href="#intro" onclick="setActive(this)" class="nav-item active flex items-center px-6 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                <i class="fas fa-info-circle w-6"></i> Введение и Ключи
+            </a>
+            <a href="#downloads" onclick="setActive(this)" class="nav-item flex items-center px-6 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                <i class="fas fa-magnet w-6"></i> Найти файлы (Точно)
+            </a>
+            <a href="#upgrade-pro" onclick="setActive(this)" class="nav-item flex items-center px-6 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                <i class="fas fa-arrow-up w-6"></i> Обновление до PRO
+            </a>
+            <a href="#downgrade-home" onclick="setActive(this)" class="nav-item flex items-center px-6 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                <i class="fas fa-arrow-down w-6"></i> Откат до HOME
+            </a>
+            <a href="#how-to" onclick="setActive(this)" class="nav-item flex items-center px-6 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                <i class="fas fa-keyboard w-6"></i> Инструкция (Куда жать)
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-100">
+            <div class="text-xs text-gray-400 text-center">
+                Generic Keys Guide
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <div class="md:hidden fixed w-full bg-white z-20 border-b border-gray-200 px-4 py-3 flex justify-between items-center">
+        <span class="font-bold text-gray-800"><i class="fab fa-windows text-blue-600 mr-2"></i>Гид Windows 11</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto h-full p-4 md:p-8 relative scroll-smooth" id="main-content">
+        
+        <!-- Section: Intro & Keys -->
+        <section id="intro" class="max-w-4xl mx-auto mb-16 pt-12 md:pt-0">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Ключи продукта Windows</h2>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-info-circle text-blue-500"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-blue-700">
+                            <strong>Важно:</strong> Это универсальные ключи (Generic Keys) для установки и смены версии. Для постоянной работы требуется лицензия.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Pro Key Card -->
+                <div class="win-card p-6 border-t-4 border-purple-600">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Windows 10/11 Pro</h3>
+                    <p class="text-gray-600 text-sm mb-4">Для перехода с Home на Pro.</p>
+                    <div class="key-box p-3 rounded flex items-center justify-between group">
+                        <div class="font-bold text-gray-800 text-lg break-all text-center w-full font-mono">
+                            VK7JG-NPHTM-C97JM-9MPGT-3V66T
+                        </div>
+                        <button onclick="copyToClipboard('VK7JG-NPHTM-C97JM-9MPGT-3V66T')" title="Копировать ключ" class="ml-2 text-gray-400 hover:text-purple-600 p-2 rounded-full hover:bg-white transition flex-shrink-0">
+                            <i class="far fa-copy text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Home Key Card -->
+                <div class="win-card p-6 border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Windows 10/11 Home</h3>
+                    <p class="text-gray-600 text-sm mb-4">Для чистой установки.</p>
+                    <div class="key-box p-3 rounded flex items-center justify-between group">
+                        <div class="font-bold text-gray-800 text-lg break-all text-center w-full font-mono">
+                            YTMG3-N6DKC-DKB77-7M9GH-8HVX7
+                        </div>
+                        <button onclick="copyToClipboard('YTMG3-N6DKC-DKB77-7M9GH-8HVX7')" title="Копировать ключ" class="ml-2 text-gray-400 hover:text-blue-500 p-2 rounded-full hover:bg-white transition flex-shrink-0">
+                            <i class="far fa-copy text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Downloads & Office -->
+        <section id="downloads" class="max-w-4xl mx-auto mb-16 pt-8 border-t border-gray-200">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-4">
+                    <i class="fas fa-file-code"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Скачать Windows и Office</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Windows 11 Download -->
+                <div class="win-card p-6 border-t-4 border-blue-600">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">Windows 11</h3>
+                            <p class="text-gray-600 text-sm mt-1">Официальная утилита.</p>
+                        </div>
+                        <a href="https://www.microsoft.com/software-download/windows11" target="_blank" title="Скачать дистрибутив" class="flex-shrink-0 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition shadow-md hover:shadow-lg hover:scale-105 transform duration-200">
+                            <i class="fas fa-download text-xl"></i>
+                        </a>
+                    </div>
+                    <div class="text-xs text-gray-400 mt-2">
+                        Media Creation Tool
+                    </div>
+                </div>
+
+                <!-- Office 2021 Official -->
+                <div class="win-card p-6 border-t-4 border-orange-600">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">Office 2021</h3>
+                            <p class="text-gray-600 text-sm mt-1">Официальный портал.</p>
+                        </div>
+                        <a href="https://setup.office.com/" target="_blank" title="Скачать с Microsoft" class="flex-shrink-0 w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center hover:bg-orange-700 transition shadow-md hover:shadow-lg hover:scale-105 transform duration-200">
+                            <i class="fas fa-download text-xl"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-2">
+                        <p class="text-xs font-bold text-gray-700 mb-1">Ключ установки (GVLK):</p>
+                        <div class="key-box p-2 rounded flex items-center justify-between group text-xs">
+                            <div class="font-bold text-gray-800 break-all w-full font-mono">
+                                FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH
+                            </div>
+                            <button onclick="copyToClipboard('FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH')" title="Копировать" class="ml-1 text-gray-400 hover:text-orange-600">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Office 2016 Official -->
+                <div class="win-card p-6 border-t-4 border-orange-500">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">Office 2016</h3>
+                            <p class="text-gray-600 text-sm mt-1">Официальный портал.</p>
+                        </div>
+                        <a href="https://setup.office.com/" target="_blank" title="Скачать с Microsoft" class="flex-shrink-0 w-12 h-12 bg-orange-500 text-white rounded-full flex items-center justify-center hover:bg-orange-600 transition shadow-md hover:shadow-lg hover:scale-105 transform duration-200">
+                            <i class="fas fa-download text-xl"></i>
+                        </a>
+                    </div>
+
+                    <div class="mt-2">
+                        <p class="text-xs font-bold text-gray-700 mb-1">Ключ установки (GVLK):</p>
+                        <div class="key-box p-2 rounded flex items-center justify-between group text-xs">
+                            <div class="font-bold text-gray-800 break-all w-full font-mono">
+                                XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99
+                            </div>
+                            <button onclick="copyToClipboard('XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99')" title="Копировать" class="ml-1 text-gray-400 hover:text-orange-600">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Extra Info Block -->
+                 <div class="win-card p-6 border-t-4 border-gray-400 flex flex-col justify-center bg-gray-50">
+                    <div class="text-center">
+                        <i class="fas fa-user-secret text-gray-600 text-3xl mb-2"></i>
+                        <p class="text-sm text-gray-600">
+                            <strong>Совет:</strong> Файлы с расширением <code>.img</code> или <code>.iso</code> являются оригинальными образами. Их можно открыть в Windows как папку и запустить <code>Setup.exe</code>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Upgrade to Pro -->
+        <section id="upgrade-pro" class="max-w-4xl mx-auto mb-16 pt-8 border-t border-gray-200">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 mr-4">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Обновление до Windows 11 Pro</h2>
+            </div>
+            
+            <div class="win-card p-6 mb-6">
+                <h3 class="font-bold text-lg mb-4">Ожидаемый результат</h3>
+                <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li>Ваша система Home превратится в Pro.</li>
+                    <li>Компьютер перезагрузится для добавления новых компонентов.</li>
+                    <li>Появятся функции: BitLocker, Удаленный рабочий стол, Групповые политики.</li>
+                </ul>
+            </div>
+
+            <h3 class="font-bold text-lg mb-4 text-gray-800">Порядок действий:</h3>
+            <ol class="space-y-4">
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600 mr-3">1</span>
+                    <p class="pt-1">Отключите интернет (рекомендуется, чтобы избежать ошибок проверки онлайн).</p>
+                </li>
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600 mr-3">2</span>
+                    <p class="pt-1">Перейдите по пути: <strong>Пуск > Параметры > Система > Активация</strong>.</p>
+                </li>
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600 mr-3">3</span>
+                    <p class="pt-1">Найдите пункт <strong>Изменить ключ продукта</strong> и нажмите кнопку <strong>Изменить</strong>.</p>
+                </li>
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600 mr-3">4</span>
+                    <div>
+                        <p class="pt-1 mb-2">Введите ключ Pro версии:</p>
+                        <code class="bg-gray-800 text-white px-2 py-1 rounded">VK7JG-NPHTM-C97JM-9MPGT-3V66T</code>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600 mr-3">5</span>
+                    <p class="pt-1">Нажмите <strong>Далее</strong>, затем <strong>Начать</strong>. Компьютер перезагрузится.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Section: Downgrade to Home -->
+        <section id="downgrade-home" class="max-w-4xl mx-auto mb-16 pt-8 border-t border-gray-200">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 mr-4">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Откат до Windows 11 Home</h2>
+            </div>
+
+            <!-- New Warning Block for "Invalid Key" Error -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                <h3 class="font-bold text-yellow-800 flex items-center">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    Почему пишет "Ключ недействителен"?
+                </h3>
+                <p class="text-sm text-yellow-800 mt-2">
+                    Если вы вводите ключ Home в <strong>Настройках > Активация</strong> на системе Pro, вы получите ошибку "Ключ не работает" или 0xc004f050.
+                </p>
+                <p class="text-sm text-yellow-800 mt-2 font-bold">
+                    Это НОРМАЛЬНО. Windows блокирует откат из настроек.
+                </p>
+                <p class="text-sm text-yellow-800 mt-1">
+                    Ключ <code>YTMG3...</code> сработает <strong>ТОЛЬКО</strong> при чистой установке с флешки (когда вы загружаетесь с USB накопителя).
+                </p>
+            </div>
+
+            <div class="win-card p-6 mb-6">
+                <h3 class="font-bold text-lg mb-4">Ожидаемый результат</h3>
+                <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li>Pro версия будет удалена.</li>
+                    <li>Установится Home версия.</li>
+                    <li><strong>Важно:</strong> При чистой установке все файлы на диске C будут удалены. Сделайте резервную копию!</li>
+                </ul>
+            </div>
+
+            <h3 class="font-bold text-lg mb-4 text-gray-800">Как использовать ключ Home:</h3>
+            <ol class="space-y-4">
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600 mr-3">1</span>
+                    <p class="pt-1">Создайте загрузочную флешку Windows 11 (через Media Creation Tool).</p>
+                </li>
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600 mr-3">2</span>
+                    <p class="pt-1">Загрузитесь с флешки (через BIOS/Boot Menu).</p>
+                </li>
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600 mr-3">3</span>
+                    <div>
+                        <p class="pt-1 mb-2">В начале установки, когда система спросит ключ, введите:</p>
+                        <code class="bg-gray-800 text-white px-2 py-1 rounded">YTMG3-N6DKC-DKB77-7M9GH-8HVX7</code>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600 mr-3">4</span>
+                    <p class="pt-1">Это заставит программу установки установить именно редакцию <strong>Home</strong>.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Section: How To Visual -->
+        <section id="how-to" class="max-w-4xl mx-auto mb-16 pt-8 border-t border-gray-200">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Куда заходить: Визуальная инструкция</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Step 1 -->
+                <div>
+                    <h4 class="font-bold text-gray-700 mb-2">Шаг 1: Параметры</h4>
+                    <div class="bg-white p-4 rounded-lg shadow border border-gray-200">
+                        <div class="flex items-center space-x-2 mb-4 border-b pb-2">
+                            <i class="fab fa-windows text-blue-500"></i>
+                            <span class="text-sm font-semibold">Пуск</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Нажмите правой кнопкой мыши на кнопку <strong>Пуск</strong> и выберите <strong>Параметры</strong> (Settings).</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div>
+                    <h4 class="font-bold text-gray-700 mb-2">Шаг 2: Раздел Система</h4>
+                    <div class="bg-white p-4 rounded-lg shadow border border-gray-200">
+                        <div class="flex items-center space-x-2 mb-4 border-b pb-2">
+                            <i class="fas fa-laptop text-gray-500"></i>
+                            <span class="text-sm font-semibold">Система</span>
+                        </div>
+                        <p class="text-sm text-gray-600">В левом меню выберите <strong>Система</strong>, затем в правом списке прокрутите вниз до пункта <strong>Активация</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="md:col-span-2">
+                    <h4 class="font-bold text-gray-700 mb-2">Шаг 3: Ввод ключа</h4>
+                    <div class="bg-white p-6 rounded-lg shadow border border-gray-200 relative">
+                        <!-- Mock Window UI -->
+                        <div class="absolute top-0 left-0 right-0 h-8 bg-gray-100 rounded-t-lg border-b border-gray-200 flex items-center px-4">
+                            <span class="text-xs text-gray-500">Ввод ключа продукта</span>
+                            <div class="ml-auto flex space-x-2">
+                                <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ключ продукта:</label>
+                            <div class="flex">
+                                <input type="text" value="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" disabled class="bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-l-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-r-lg text-sm font-medium">Далее</button>
+                            </div>
+                            <p class="mt-2 text-xs text-gray-500">Сюда вставляйте скопированный ключ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-gray-400 text-sm py-8 border-t border-gray-200">
+            <p>© 2025 Инструкция по обновлению редакций Windows</p>
+        </footer>
+
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        Ключ скопирован в буфер обмена!
+    </div>
+
+    <script>
+        // Navigation active state logic
+        function setActive(element) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                item.classList.remove('border-right');
+                item.classList.remove('text-blue-600');
+                item.classList.remove('bg-blue-50');
+            });
+            element.classList.add('active');
+        }
+
+        // Copy to clipboard logic
+        function copyToClipboard(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            showToast();
+        }
+
+        // Toast notification logic
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Highlight active section on scroll
+        const mainContent = document.getElementById('main-content');
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        mainContent.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (mainContent.scrollTop >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
